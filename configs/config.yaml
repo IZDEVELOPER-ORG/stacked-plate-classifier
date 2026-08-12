@@ -1,0 +1,23 @@
+RT_DRIVE_DIR: /media/RT/
+PROJECTS_CSV_ROOT: /home/alexsh/inex_plates/projects/
+PLATES_DIR: /home/alexsh/inex_plates/plates/
+RESULTS_DIR: /home/alexsh/inex_plates/results/
+OUTPUT_DIR: "prepared_dataset"
+MODEL_SAVE_PATH: "checkpoints"
+MODEL_PATH: "./checkpoints_110826_20ep/mobilenet_v2_2026-08-11_12-32-54_acc_0.905.pth"
+TEST_CSV_PATH: "./prepared_dataset/test.csv"
+EVAL_OUTPUT_DIR: "test_results_images"
+
+TRAIN_SIZE: .7
+VAL_SIZE: .15
+TEST_SIZE: .15
+
+BATCH_SIZE: 64
+NUM_EPOCHS: 50
+LEARNING_RATE: .001
+THRESHOLD: .5
+
+projects:
+  - 2789
+  - 2817
+  - 2828

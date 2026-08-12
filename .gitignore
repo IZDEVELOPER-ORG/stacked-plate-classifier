@@ -1,0 +1,11 @@
+.idea/
+.ipynb_checkpoints/
+.vscode/
+__pycache__/
+prepared_dataset/
+checkpoints*/
+test_results*/
+
+*.ipynb
+*.csv
+*.bat
