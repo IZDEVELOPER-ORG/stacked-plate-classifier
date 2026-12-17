@@ -1,1 +1,1 @@
-python src/test.py --cfg_name=configs/config.yaml
+python src/test.py --cfg_name=config.yaml
