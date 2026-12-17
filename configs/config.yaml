@@ -1,23 +1,43 @@
+# Available options: 'mobilenet_v2', 'mobilenet_v3_large', 'efficientnet_b0', 'efficientnet_b2', 'efficientnet_v2_s',
+# 'resnet18', 'resnet34', 'resnet50', 'convnext_tiny', 'swin_t'
+
 RT_DRIVE_DIR: /media/RT/
 PROJECTS_CSV_ROOT: /home/alexsh/inex_plates/projects/
 PLATES_DIR: /home/alexsh/inex_plates/plates/
 RESULTS_DIR: /home/alexsh/inex_plates/results/
 OUTPUT_DIR: "prepared_dataset"
+# OUTPUT_DIR: "prepared_dataset_2753"
+MODEL_TYPE: "mobilenet_v2"
 MODEL_SAVE_PATH: "checkpoints"
-MODEL_PATH: "./checkpoints_110826_20ep/mobilenet_v2_2026-08-11_12-32-54_acc_0.905.pth"
-TEST_CSV_PATH: "./prepared_dataset/test.csv"
-EVAL_OUTPUT_DIR: "test_results_images"
+MODEL_PATH: "./checkpoints/2026-09-15_11-13-06/mobilenet_v2_scratch_2026-09-15_11-22-04_acc_0.996.pth"
+# TEST_CSV_PATH: "./prepared_dataset/test.csv"
+TEST_CSV_PATH: "./prepared_dataset_2753/test.csv"
+EVAL_OUTPUT_DIR: "test_result_for_rt_mobilenet_v2_2753"
 
 TRAIN_SIZE: .7
 VAL_SIZE: .15
-TEST_SIZE: .15
+TEST_SIZE: 0.15
+
+IMAGE_WIDTH: 256
+IMAGE_HEIGHT: 128
 
 BATCH_SIZE: 64
 NUM_EPOCHS: 50
-LEARNING_RATE: .001
+LEARNING_RATE: .00005
 THRESHOLD: .5
 
 projects:
   - 2789
   - 2817
   - 2828
+  # - 2824
+  # - 2830
+  # - 2753
+  - 2463 # MS Online
+  - 2464 # MS Online
+  - 2786 # MS
+  - 2801 # MS
+  - 2826 # MS
+  - 2848 # MS
+  - 2850 # MS
+  - 2857 # MS

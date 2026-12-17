@@ -1,1 +1,1 @@
-python train.py --cfg_name=config.yaml
+python src/train.py --cfg_name=config.yaml

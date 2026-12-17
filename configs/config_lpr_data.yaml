@@ -1,0 +1,50 @@
+# Available options: 'mobilenet_v2', 'mobilenet_v3_large', 'efficientnet_b0', 'efficientnet_b2', 'efficientnet_v2_s',
+# 'resnet18', 'resnet34', 'resnet50', 'convnext_tiny', 'swin_t'
+
+EXTRACTED_CSV_PATH: /home/alexsh/inex_plates/plates/crop/2974/extracted.csv
+PROJECT_CSV_PATH: /home/alexsh/inex_plates/projects/2974.csv
+EVAL_OUTPUT_DIR: /home/alexsh/stacked-plate-classifier/results/swin_t/2974
+SAVE_IMAGES: false
+
+# MODEL_TYPE: mobilenet_v2
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-15_11-13-06/mobilenet_v2_scratch_2026-09-15_11-22-04_acc_0.996.pth
+
+# MODEL_TYPE: mobilenet_v3_large
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-17_04-47-27/mobilenet_v3_large_2026-09-17_04-57-25_acc_0.998.pth
+
+# MODEL_TYPE: efficientnet_b0
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-16_08-23-33/efficientnet_b0_2026-09-16_08-30-56_acc_0.997.pth
+
+# MODEL_TYPE: efficientnet_b2
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-16_09-07-57/efficientnet_b2_2026-09-16_09-24-19_acc_0.998.pth
+
+# MODEL_TYPE: efficientnet_v2_s
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-17_06-41-42/efficientnet_v2_s_2026-09-17_06-59-19_acc_0.998.pth
+
+# MODEL_TYPE: resnet50
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-16_10-12-51/resnet50_2026-09-16_10-35-01_acc_0.998.pth
+
+# MODEL_TYPE: convnext_tiny
+# MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-16_11-43-53/convnext_tiny_2026-09-16_11-57-56_acc_0.994.pth
+
+MODEL_TYPE: swin_t
+MODEL_PATH: /home/alexsh/stacked-plate-classifier/checkpoints/2026-09-17_08-46-27/swin_t_2026-09-17_09-12-50_acc_0.993.pth
+
+THRESHOLD: 0.5
+BATCH_SIZE: 64
+
+IMAGE_WIDTH: 256
+IMAGE_HEIGHT: 128
+
+# STACKED_SYMBOL: "$"
+STACKED_SYMBOL: "/"
+
+  # - id: 2848 # MS --ALL DONE--
+  # - id: 2464 # MS Online --ALL DONE--
+  # - id: 2463 # MS Online --ALL DONE--
+  # - id: 2786 # MS --ALL DONE--
+  # - id: 2801 # MS --ALL DONE--
+  # - id: 2826 # MS --GRU--+
+  # - id: 2850 # MS --GRU--+
+  # - id: 2857 # MS --GRU--+
+  # - id: 2753 # MS --ALL DONE--

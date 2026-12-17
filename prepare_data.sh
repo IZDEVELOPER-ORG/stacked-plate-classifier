@@ -1,1 +1,1 @@
-python prepare_data.py --cfg_name=config.yaml
+python src/prepare_data.py --cfg_name=config.yaml

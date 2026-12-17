@@ -74,7 +74,7 @@ def process_dataset(
             
             # Add project ID to the filename to avoid name collisions across projects!
             base_filename = f"{img_id}_{src_path.name}" if img_id else src_path.name
-            filename = f"p{project_id}_{base_filename}"
+            filename = f"{base_filename}"
             
             row_dict = row.to_dict()
             row_dict["_src_path"] = src_path
@@ -95,29 +95,36 @@ def process_dataset(
         print("No data to split. Exiting.")
         return
 
-    # Split combined dataset with stratification
-    print("\nSplitting dataset into train/val/test...")
-    
-    train_df, temp_df = train_test_split(
-        df_valid, 
-        test_size=(VAL_SIZE + TEST_SIZE), 
-        stratify=df_valid["label_name"], 
-        random_state=42
-    )
-    
-    ratio = VAL_SIZE / (VAL_SIZE + TEST_SIZE)
-    val_df, test_df = train_test_split(
-        temp_df, 
-        train_size=ratio, 
-        stratify=temp_df["label_name"], 
-        random_state=42
-    )
+    # Dynamic splitting
+    splits = {}
 
-    splits = {
-        "train": train_df,
-        "val": val_df,
-        "test": test_df
-    }
+    if TEST_SIZE == 1.0 or TEST_SIZE == 1:
+        print("\nAll data allocated exclusively to TEST set.")
+        splits = {"test": df_valid}
+    elif TRAIN_SIZE == 1.0 or TRAIN_SIZE == 1:
+        print("\nAll data allocated exclusively to TRAIN set.")
+        splits = {"train": df_valid}
+    elif VAL_SIZE == 1.0 or VAL_SIZE == 1:
+        print("\nAll data allocated exclusively to VAL set.")
+        splits = {"val": df_valid}
+    else:
+        print("\nSplitting dataset into train/val/test...")
+        train_df, temp_df = train_test_split(
+            df_valid,
+            test_size=(VAL_SIZE + TEST_SIZE),
+            stratify=df_valid["label_name"],
+            random_state=42,
+        )
+
+        ratio = VAL_SIZE / (VAL_SIZE + TEST_SIZE)
+        val_df, test_df = train_test_split(
+            temp_df,
+            train_size=ratio,
+            stratify=temp_df["label_name"],
+            random_state=42,
+        )
+
+        splits = {"train": train_df, "val": val_df, "test": test_df}
 
     # Copy files and save final CSVs
     print("\n================ EXPORT ================")
@@ -126,7 +133,7 @@ def process_dataset(
         split_dir.mkdir(parents=True, exist_ok=True)
 
         final_rows = []
-        for _, row in tqdm(split_df.iterrows(), total=len(split_df), desc=f"Сборка {split_name}"):
+        for _, row in tqdm(split_df.iterrows(), total=len(split_df), desc=f"Compose {split_name}"):
             src_path = row["_src_path"]
             filename = row["_filename"]
             

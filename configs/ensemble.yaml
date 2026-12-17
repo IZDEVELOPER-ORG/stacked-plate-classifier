@@ -1,0 +1,43 @@
+PROJECT_CSV_PATH: /home/alexsh/inex_plates/projects/2974.csv
+RESULTS_ROOT: /home/alexsh/stacked-plate-classifier/results/
+EVAL_OUTPUT_DIR: /home/alexsh/stacked-plate-classifier/results/ensemble/2974
+# Available options:
+# 'mobilenet_v2', 'mobilenet_v3_large', 'efficientnet_b0',
+# 'efficientnet_b2', 'efficientnet_v2_s', 'resnet18',
+# 'resnet34', 'resnet50', 'convnext_tiny', 'swin_t'
+
+MODELS:
+  - mobilenet_v2
+  - mobilenet_v3_large
+  - efficientnet_b0
+  - efficientnet_b2
+  - efficientnet_v2_s
+  - resnet50
+  - convnext_tiny
+  - swin_t
+
+THRESHOLD: 0.5
+
+# Example:
+# WEIGHTS:
+#   mobilenet_v2: 1.0
+#   mobilenet_v3_large: 1.0
+#   efficientnet_b0: 1.0
+#   efficientnet_b2: 1.5
+#   efficientnet_v2_s: 1.0
+#   resnet50: 1.5
+#   convnext_tiny: 1.0
+#   swin_t: 1.0
+
+# null = equal weights
+# Otherwise specify a weight for each model.
+WEIGHTS: null
+
+SAVE_PREDICTIONS: true
+SAVE_ERRORS: true
+SAVE_EVALUATION: true
+SAVE_REVIEWTOOL: true
+SAVE_IMAGES: false
+
+LP_CONFIDENCE: 100
+STATE_CONFIDENCE: 90.0

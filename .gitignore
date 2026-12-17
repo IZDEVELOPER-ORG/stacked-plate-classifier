@@ -3,8 +3,9 @@
 .vscode/
 __pycache__/
 prepared_dataset/
+prepared_dataset_*/
 checkpoints*/
-test_results*/
+results/
 
 *.ipynb
 *.csv

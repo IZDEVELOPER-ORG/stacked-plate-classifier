@@ -1,0 +1,1 @@
+python src/test_lpr_data.py --cfg_name=config_lpr_data.yaml
